@@ -1,4 +1,8 @@
 import pandas as pd
+import sqlite3
+
+conn=sqlite3.connect("Employee_data_project.db")
+
 
 d=pd.read_csv("Employee_data_project.csv")
 d.columns = d.columns.str.strip()
@@ -40,6 +44,7 @@ d,promoted = promotion(d)
 print("Employees who got promoted are:",promoted)
 print("Updated data:\n",d)
 
+conn.close()
 
 d.to_excel("Employees_sheet.xlsx", index=False)
 

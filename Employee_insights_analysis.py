@@ -44,6 +44,8 @@ d,promoted = promotion(d)
 print("Employees who got promoted are:",promoted)
 print("Updated data:\n",d)
 
+d.to_sql("employees", conn, if_exists="replace", index=False)
+print("\nData pushed to SQLite DB successfully!")
 conn.close()
 
 d.to_excel("Employees_sheet.xlsx", index=False)
